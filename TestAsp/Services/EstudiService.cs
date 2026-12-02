@@ -22,4 +22,20 @@ public class EstudiService(VideojocsContext context) {
 
         return new OkObjectResult(gamesList);
     }
+
+    internal async Task<IActionResult> DeleteById(int id) {
+        var studio = context.Estudis.FirstOrDefault(s => s.EstudiID == id);
+        if (studio == null) {
+            return new NotFoundObjectResult("Couldn't find Studio with provided ID");
+        }
+
+        if (studio.Videojocs.Count > 0) {
+            return new NotFoundObjectResult("Can't delete studio with games");
+        }
+
+        context.Remove(studio);
+        context.SaveChanges();
+
+        return new NoContentResult(); // 204
+    }
 }

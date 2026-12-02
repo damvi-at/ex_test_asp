@@ -1,13 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Videojocs.Models
-{
-    public class Videojoc
-    {
+namespace Videojocs.Models {
+    public class Videojoc {
         public int VideojocID { get; set; }
 
         [Required, MaxLength(100)]
-        public string Titol { get; set; }
+        public required string Titol { get; set; }
 
         [Range(0, 100)]
         public decimal Preu { get; set; }
@@ -18,10 +16,9 @@ namespace Videojocs.Models
 
         public int UnitatsVenudes { get; set; }
 
-        public virtual Estudi Estudi { get; set; }
+        public required virtual Estudi Estudi { get; set; }
 
-        public Videojoc()
-        {
+        public Videojoc() {
             UnitatsVenudes = 0;
         }
     }

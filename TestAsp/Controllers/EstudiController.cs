@@ -22,4 +22,9 @@ public class EstudiController : ControllerBase {
     public async Task<IActionResult> GetGames(int id) {
         return await _estudiService.GetGames(id);
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteById(int id) {
+        return await _estudiService.DeleteById(id);
+    }
 }
