@@ -1,0 +1,157 @@
+### Canvia el port pel del teu projecte (Properties/launchSettings.json)
+@HostAddress = http://localhost:5000
+
+### ================================================================
+### EXAMEN DE PROVA · VIDEOJOCS
+### Compte: el POST, el PUT i el DELETE canvien la BD. Si els repeteixes, el resultat canvia.
+### Per tornar a començar, torna a copiar el Videojocs.db de Moodle.
+### ================================================================
+
+### EX1 · Tots els estudis (200). Sense navegacions al JSON
+GET {{HostAddress}}/api/estudis
+
+### ================================================================
+### EX2 · VIDEOJOCS D'UN ESTUDI
+### ================================================================
+
+### EX2 · Supergiant (200): Bastion, Hades, Hades II
+GET {{HostAddress}}/api/estudis/2/videojocs
+
+### EX2 · Raw Fury no té jocs (200, llista buida)
+GET {{HostAddress}}/api/estudis/3/videojocs
+
+### EX2 · L'estudi no existeix (404)
+GET {{HostAddress}}/api/estudis/9/videojocs
+
+### ================================================================
+### EX3 · PER PLATAFORMA I PREU MÀXIM
+### ================================================================
+
+### EX3 · PC fins a 25 € (200): Gris 16.99, Hades 24.5. Plataforma en minúscules
+GET {{HostAddress}}/api/videojocs/plataforma/pc/25
+
+### EX3 · PC fins a 30 € (200): Gris, Hades, Hades II
+GET {{HostAddress}}/api/videojocs/plataforma/PC/30
+
+### EX3 · XBOX fins a 10 € (200): Bastion (enum com a text)
+GET {{HostAddress}}/api/videojocs/plataforma/Xbox/10
+
+### EX3 · La plataforma no existeix (400)
+GET {{HostAddress}}/api/videojocs/plataforma/GAMEBOY/25
+
+### ================================================================
+### EX4 · CREAR UN VIDEOJOC
+### ================================================================
+
+### EX4 · Preu 150 (400 automàtic)
+POST {{HostAddress}}/api/videojocs
+Content-Type: application/json
+
+{
+  "Titol": "Hades",
+  "Preu": 150,
+  "Plataforma": "SWITCH",
+  "DataLlancament": "2020-09-17",
+  "EstudiID": 2
+}
+
+### EX4 · La plataforma no existeix (400)
+POST {{HostAddress}}/api/videojocs
+Content-Type: application/json
+
+{
+  "Titol": "Hades",
+  "Preu": 24.5,
+  "Plataforma": "GAMEBOY",
+  "DataLlancament": "2020-09-17",
+  "EstudiID": 2
+}
+
+### EX4 · L'estudi no existeix (404)
+POST {{HostAddress}}/api/videojocs
+Content-Type: application/json
+
+{
+  "Titol": "Hades",
+  "Preu": 24.5,
+  "Plataforma": "SWITCH",
+  "DataLlancament": "2020-09-17",
+  "EstudiID": 9
+}
+
+### EX4 · Hades a PC ja existeix (409)
+POST {{HostAddress}}/api/videojocs
+Content-Type: application/json
+
+{
+  "Titol": "Hades",
+  "Preu": 24.5,
+  "Plataforma": "PC",
+  "DataLlancament": "2020-09-17",
+  "EstudiID": 2
+}
+
+### EX4 · Hades a SWITCH (201). Queda amb l'id 7
+POST {{HostAddress}}/api/videojocs
+Content-Type: application/json
+
+{
+  "Titol": "Hades",
+  "Preu": 24.5,
+  "Plataforma": "SWITCH",
+  "DataLlancament": "2020-09-17",
+  "EstudiID": 2
+}
+
+### EX4 · El mateix un altre cop (409)
+POST {{HostAddress}}/api/videojocs
+Content-Type: application/json
+
+{
+  "Titol": "Hades",
+  "Preu": 24.5,
+  "Plataforma": "SWITCH",
+  "DataLlancament": "2020-09-17",
+  "EstudiID": 2
+}
+
+### EX4 · Comprovació: ara Supergiant té 4 jocs
+GET {{HostAddress}}/api/estudis/2/videojocs
+
+### ================================================================
+### EX5 · REBAIXA
+### ================================================================
+
+### EX5 · El videojoc no existeix (404)
+PUT {{HostAddress}}/api/videojocs/99/rebaixa/20
+
+### EX5 · Percentatge 95 (400)
+PUT {{HostAddress}}/api/videojocs/5/rebaixa/95
+
+### EX5 · Percentatge 0 (400)
+PUT {{HostAddress}}/api/videojocs/5/rebaixa/0
+
+### EX5 · Bastion ja és gratuït (409)
+PUT {{HostAddress}}/api/videojocs/6/rebaixa/20
+
+### EX5 · Hades II un 20% (200): de 29.99 a 23.99
+PUT {{HostAddress}}/api/videojocs/5/rebaixa/20
+
+### EX5 · Comprovació: Hades II surt a PC fins a 25 €
+GET {{HostAddress}}/api/videojocs/plataforma/PC/25
+
+### ================================================================
+### EX6 · ESBORRAR UN ESTUDI
+### ================================================================
+
+### EX6 · L'estudi no existeix (404)
+DELETE {{HostAddress}}/api/estudis/9
+
+### EX6 · Nomada Studio té videojocs (409)
+DELETE {{HostAddress}}/api/estudis/1
+
+### EX6 · Raw Fury no té jocs (204)
+DELETE {{HostAddress}}/api/estudis/3
+
+### EX6 · Comprovació: Raw Fury ja no existeix (404)
+GET {{HostAddress}}/api/estudis/3/videojocs
