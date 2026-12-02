@@ -7,12 +7,8 @@ namespace TestAsp.Controllers;
 
 [ApiController]
 [Route("api/videojocs")]
-public class VideojocController : ControllerBase {
-    private readonly VideojocService _videojocService;
-
-    public VideojocController(VideojocService videojocService) {
-        _videojocService = videojocService;
-    }
+public class VideojocController(VideojocService videojocService) : ControllerBase() {
+    private readonly VideojocService _videojocService = videojocService;
 
     [HttpGet("plataforma/{plataforma}/{preuMax}")]
     public async Task<IActionResult> GetGamesByPlatformAndMaxPrice(string plataforma, int preuMax) {

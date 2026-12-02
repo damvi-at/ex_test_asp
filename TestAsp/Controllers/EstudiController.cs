@@ -6,12 +6,8 @@ namespace TestAsp.Controllers;
 
 [ApiController]
 [Route("api/estudis")]
-public class EstudiController : ControllerBase {
-    private readonly EstudiService _estudiService;
-
-    public EstudiController(EstudiService estudiService) {
-        _estudiService = estudiService;
-    }
+public class EstudiController(EstudiService estudiService) : ControllerBase {
+    private readonly EstudiService _estudiService = estudiService;
 
     [HttpGet]
     public async Task<IActionResult> GetAll() {

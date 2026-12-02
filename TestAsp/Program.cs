@@ -45,6 +45,7 @@ builder.Services.ConfigureHttpJsonOptions(o =>
 
 // Un per servei que facin servir els controllers
 builder.Services.AddScoped<EstudiService>();
+builder.Services.AddScoped<VideojocService>();
 
 builder.Services.AddOpenApi();
 

@@ -5,6 +5,7 @@ using TestAsp.Data;
 
 namespace TestAsp.Services;
 
+
 public class EstudiService(VideojocsContext context) {
 
     public async Task<IActionResult> GetAll() {
