@@ -21,10 +21,10 @@ public class VideojocService(VideojocsContext context) {
             return new BadRequestObjectResult("Provided platform doesn't exist");
         }
 
-        var games = context.Videojocs
+        var games = await context.Videojocs
         .Where(v => v.Plataforma == platform && v.Preu <= maxPrice)
         .OrderBy(v => v.Preu)
-        .ToList();
+        .ToListAsync();
 
         return new OkObjectResult(games);
     }
@@ -38,7 +38,7 @@ public class VideojocService(VideojocsContext context) {
             return new BadRequestObjectResult("Provided platform doesn't exist");
         }
 
-        var studioToAssign = context.Estudis.FirstOrDefault(e => e.EstudiID == dto.EstudiID);
+        var studioToAssign = await context.Estudis.FindAsync(dto.EstudiID); // instead of `FirstOrDefault(e => e.EstudiId == dto.EstudiID)`
         if (studioToAssign == null) {
             return new NotFoundObjectResult("Provided studio doesn't exist");
         }
@@ -56,7 +56,7 @@ public class VideojocService(VideojocsContext context) {
         };
 
         context.Videojocs.Add(newGame);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
 
         return new ObjectResult(newGame) { StatusCode = StatusCodes.Status201Created };
         // return new CreatedResult($"/api/videojocs/{newGame.VideojocID}", newGame);
@@ -64,7 +64,7 @@ public class VideojocService(VideojocsContext context) {
     }
 
     internal async Task<IActionResult> DiscountGame(int id, decimal percentage) {
-        var game = context.Videojocs.FirstOrDefault(v => v.VideojocID == id);
+        var game = await context.Videojocs.FindAsync(id); // instead of `FirstOrDefault(v => v.VideojocID == id)`
         if (game == null) {
             return new NotFoundObjectResult("Couldn't find a game with provided id");
         }

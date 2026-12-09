@@ -14,7 +14,7 @@ public class EstudiService(VideojocsContext context) {
     }
 
     public async Task<IActionResult> GetGames(int id) {
-        var studio = context.Estudis.FirstOrDefault(s => s.EstudiID == id);
+        var studio = await context.Estudis.FirstOrDefaultAsync(s => s.EstudiID == id);
         if (studio == null) {
             return new NotFoundObjectResult("Couldn't find Studio with provided ID");
         }
@@ -35,7 +35,7 @@ public class EstudiService(VideojocsContext context) {
         }
 
         context.Remove(studio);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
 
         return new NoContentResult(); // 204
     }
