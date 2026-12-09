@@ -1,22 +1,24 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
-namespace Videojocs.Models {
-    public class Estudi {
-        public int EstudiID { get; set; }
+namespace TestAsp.Models;
 
-        [Required, MaxLength(100)]
-        public string Nom { get; set; }
+public class Estudi {
+    public int EstudiID { get; set; }
 
-        [Required, MaxLength(50)]
-        public string Pais { get; set; }
+    [Required, MaxLength(100)]
+    public string Nom { get; set; }
 
-        [Range(1970, 2026)]
-        public int AnyFundacio { get; set; }
+    [Required, MaxLength(50)]
+    public string Pais { get; set; }
 
-        public virtual ICollection<Videojoc> Videojocs { get; set; }
+    [Range(1970, 2026)]
+    public int AnyFundacio { get; set; }
 
-        public Estudi() {
-            Videojocs = new HashSet<Videojoc>();
-        }
+    [JsonIgnore]
+    public virtual ICollection<Videojoc> Videojocs { get; set; }
+
+    public Estudi() {
+        Videojocs = new HashSet<Videojoc>();
     }
 }

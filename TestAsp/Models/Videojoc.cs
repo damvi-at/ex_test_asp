@@ -1,25 +1,27 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
-namespace Videojocs.Models {
-    public class Videojoc {
-        public int VideojocID { get; set; }
+namespace TestAsp.Models;
 
-        [Required, MaxLength(100)]
-        public required string Titol { get; set; }
+public class Videojoc {
+    public int VideojocID { get; set; }
 
-        [Range(0, 100)]
-        public decimal Preu { get; set; }
+    [Required, MaxLength(100)]
+    public required string Titol { get; set; }
 
-        public Plataforma Plataforma { get; set; }
+    [Range(0, 100)]
+    public decimal Preu { get; set; }
 
-        public DateTime DataLlancament { get; set; }
+    public Plataforma Plataforma { get; set; }
 
-        public int UnitatsVenudes { get; set; }
+    public DateTime DataLlancament { get; set; }
 
-        public required virtual Estudi Estudi { get; set; }
+    public int UnitatsVenudes { get; set; }
 
-        public Videojoc() {
-            UnitatsVenudes = 0;
-        }
+    [JsonIgnore]
+    public required virtual Estudi Estudi { get; set; }
+
+    public Videojoc() {
+        UnitatsVenudes = 0;
     }
 }

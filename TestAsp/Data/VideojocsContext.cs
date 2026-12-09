@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Videojocs.Models;
+using TestAsp.Models;
 
 namespace TestAsp.Data;
 

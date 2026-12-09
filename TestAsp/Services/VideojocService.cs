@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TestAsp.Data;
 using TestAsp.DTOs;
-using Videojocs.Models;
+using TestAsp.Models;
 
 namespace TestAsp.Services;
 
