@@ -40,11 +40,11 @@ public class VideojocService(VideojocsContext context) {
 
         var studioToAssign = context.Estudis.FirstOrDefault(e => e.EstudiID == dto.EstudiID);
         if (studioToAssign == null) {
-            return new BadRequestObjectResult("Provided studio doesn't exist");
+            return new NotFoundObjectResult("Provided studio doesn't exist");
         }
 
         if (studioToAssign.Videojocs.Any(v => v.Titol == dto.Titol && v.Plataforma == platform)) {
-            return new BadRequestObjectResult("Provided platform already has a game with this title and platform");
+            return new ConflictObjectResult("Provided platform already has a game with this title and platform");
         }
 
         var newGame = new Videojoc {
@@ -58,7 +58,9 @@ public class VideojocService(VideojocsContext context) {
         context.Videojocs.Add(newGame);
         context.SaveChanges();
 
-        return new OkObjectResult(newGame);
+        return new ObjectResult(newGame) { StatusCode = StatusCodes.Status201Created };
+        // return new CreatedResult($"/api/videojocs/{newGame.VideojocID}", newGame);
+        // return new CreatedAtActionResult("GetById", "Videojoc", new { id = newGame.VideojocID }, newGame);
     }
 
     internal async Task<IActionResult> DiscountGame(int id, decimal percentage) {

@@ -31,7 +31,7 @@ public class EstudiService(VideojocsContext context) {
         }
 
         if (studio.Videojocs.Count > 0) {
-            return new NotFoundObjectResult("Can't delete studio with games");
+            return new ConflictObjectResult("Can't delete studio that already has games");
         }
 
         context.Remove(studio);
